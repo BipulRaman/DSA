@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senior SWE — Interview Prep</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" id="hljs-dark">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" id="hljs-light" disabled>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.1/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/csharp.min.js"></script>
+<style>
+:root {
+  --bg: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-tertiary: #1c2129;
+  --bg-hover: #1f2937;
+  --text: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --border: #30363d;
+  --accent: #58a6ff;
+  --accent-subtle: #1f3a5f;
+  --green: #3fb950;
+  --green-subtle: #1a3a2a;
+  --orange: #d29922;
+  --red: #f85149;
+  --purple: #bc8cff;
+  --sidebar-width: 300px;
+  --header-height: 56px;
+  --code-bg: #161b22;
+  --table-border: #30363d;
+  --table-stripe: #161b22;
+  --scrollbar-bg: #161b22;
+  --scrollbar-thumb: #30363d;
+  --shadow: 0 1px 3px rgba(0,0,0,0.4);
+  --tag-easy: #3fb950;
+  --tag-medium: #d29922;
+  --tag-hard: #f85149;
+}
+[data-theme="light"] {
+  --bg: #ffffff;
+  --bg-secondary: #f6f8fa;
+  --bg-tertiary: #f0f2f5;
+  --bg-hover: #e8ebef;
+  --text: #1f2328;
+  --text-secondary: #57606a;
+  --text-muted: #8b949e;
+  --border: #d0d7de;
+  --accent: #0969da;
+  --accent-subtle: #ddf4ff;
+  --green: #1a7f37;
+  --green-subtle: #dafbe1;
+  --orange: #9a6700;
+  --red: #d1242f;
+  --purple: #8250df;
+  --code-bg: #f6f8fa;
+  --table-border: #d0d7de;
+  --table-stripe: #f6f8fa;
+  --scrollbar-bg: #f0f2f5;
+  --scrollbar-thumb: #c1c8cf;
+  --shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow: hidden;
+  height: 100vh;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-bg); }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ===== HEADER ===== */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--header-height);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 20px;
+  gap: 16px;
+  backdrop-filter: blur(12px);
+}
+.header-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 16px;
+  white-space: nowrap;
+  cursor: default;
+}
+.header-brand .logo { font-size: 24px; }
+.header-brand .badge {
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.search-box {
+  flex: 1; max-width: 480px;
+  position: relative;
+}
+.search-box input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px 8px 36px;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-box input:focus { border-color: var(--accent); }
+.search-box input::placeholder { color: var(--text-muted); }
+.search-box .search-icon {
+  position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+  color: var(--text-muted); font-size: 16px; pointer-events: none;
+}
+.search-results {
+  position: absolute; top: 100%; left: 0; right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 4px;
+  max-height: 400px;
+  overflow-y: auto;
+  display: none;
+  box-shadow: var(--shadow);
+  z-index: 200;
+}
+.search-results.active { display: block; }
+.search-result-item {
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.search-result-item:hover { background: var(--bg-hover); }
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item .sr-topic { color: var(--accent); font-weight: 600; font-size: 11px; }
+.search-result-item .sr-text { color: var(--text-secondary); margin-top: 2px; }
+.search-result-item mark { background: var(--accent-subtle); color: var(--accent); border-radius: 2px; padding: 0 2px; }
+.header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.header-btn {
+  background: none; border: 1px solid var(--border); border-radius: 8px;
+  color: var(--text); cursor: pointer; padding: 6px 12px;
+  font-size: 14px; display: flex; align-items: center; gap: 6px;
+  transition: all 0.15s;
+}
+.header-btn:hover { background: var(--bg-hover); border-color: var(--text-muted); }
+.menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 24px; cursor: pointer; padding: 4px; }
+.progress-badge {
+  background: var(--green-subtle); color: var(--green);
+  font-size: 12px; font-weight: 600;
+  padding: 4px 10px; border-radius: 12px;
+  white-space: nowrap;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed; top: var(--header-height); left: 0; bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  z-index: 50;
+  transition: transform 0.3s ease;
+  padding-bottom: 20px;
+}
+.nav-section { padding: 16px 12px 8px; }
+.nav-section-title {
+  font-size: 11px; font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+  padding: 0 8px;
+  margin-bottom: 6px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  text-decoration: none;
+  position: relative;
+}
+.nav-item:hover { background: var(--bg-hover); color: var(--text); }
+.nav-item.active { background: var(--accent-subtle); color: var(--accent); font-weight: 600; }
+.nav-item .nav-icon { font-size: 16px; flex-shrink: 0; width: 20px; text-align: center; }
+.nav-item .nav-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-item .nav-badge {
+  font-size: 10px; padding: 1px 6px; border-radius: 10px;
+  background: var(--bg); color: var(--text-muted); font-weight: 600;
+}
+.nav-item.active .nav-badge { background: var(--accent); color: #fff; }
+.nav-divider { height: 1px; background: var(--border); margin: 8px 16px; }
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  margin-left: var(--sidebar-width);
+  margin-top: var(--header-height);
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 40px 80px;
+}
+
+/* ===== MARKDOWN RENDERING ===== */
+.content h1 {
+  font-size: 32px; font-weight: 800;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 12px; margin-bottom: 24px;
+  color: var(--text);
+}
+.content h2 {
+  font-size: 24px; font-weight: 700;
+  margin-top: 40px; margin-bottom: 16px;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.content h3 {
+  font-size: 18px; font-weight: 600;
+  margin-top: 28px; margin-bottom: 12px;
+  color: var(--text);
+}
+.content h4 {
+  font-size: 15px; font-weight: 600;
+  margin-top: 20px; margin-bottom: 8px;
+  color: var(--text-secondary);
+}
+.content p { margin-bottom: 14px; color: var(--text); font-size: 15px; }
+.content a { color: var(--accent); text-decoration: none; }
+.content a:hover { text-decoration: underline; }
+.content strong { color: var(--text); font-weight: 600; }
+.content em { color: var(--text-secondary); }
+.content ul, .content ol { margin-bottom: 14px; padding-left: 24px; }
+.content li { margin-bottom: 6px; font-size: 15px; }
+.content blockquote {
+  border-left: 3px solid var(--accent);
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border-radius: 0 8px 8px 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+.content hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+.content code {
+  font-family: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 13px;
+}
+.content p code, .content li code, .content td code, .content h3 code, .content h4 code {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12.5px;
+}
+.content pre {
+  position: relative;
+  margin: 16px 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+.content pre code {
+  display: block;
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--code-bg) !important;
+}
+.copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 5;
+}
+.content pre:hover .copy-btn { opacity: 1; }
+.copy-btn:hover { background: var(--bg-hover); color: var(--text); }
+.copy-btn.copied { color: var(--green); }
+
+/* ===== TABLES ===== */
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+  border: 1px solid var(--table-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.content thead th {
+  background: var(--bg-tertiary);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text);
+  border-bottom: 2px solid var(--table-border);
+  white-space: nowrap;
+}
+.content tbody td {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--table-border);
+  color: var(--text-secondary);
+  vertical-align: top;
+}
+.content tbody tr:nth-child(even) { background: var(--table-stripe); }
+.content tbody tr:hover { background: var(--bg-hover); }
+
+/* ===== DIFFICULTY BADGES (auto-applied via JS) ===== */
+.diff-easy { color: var(--tag-easy) !important; font-weight: 600; }
+.diff-medium { color: var(--tag-medium) !important; font-weight: 600; }
+.diff-hard { color: var(--tag-hard) !important; font-weight: 600; }
+
+/* ===== LOADING ===== */
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  height: 300px; color: var(--text-muted);
+  font-size: 16px; gap: 12px;
+}
+.spinner {
+  width: 24px; height: 24px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--accent);
+  color: #fff;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+  z-index: 90;
+}
+.back-to-top:hover { transform: scale(1.1); }
+.back-to-top.show { display: flex; }
+
+/* ===== FALLBACK MESSAGE ===== */
+.fallback-msg {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  margin: 40px 0;
+}
+.fallback-msg h2 { border: none; margin: 0 0 16px; font-size: 20px; }
+.fallback-msg p { color: var(--text-secondary); margin-bottom: 8px; }
+.fallback-msg code { background: var(--code-bg); padding: 6px 14px; border-radius: 6px; display: inline-block; margin: 8px 0; font-size: 14px; border: 1px solid var(--border); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 868px) {
+  .menu-toggle { display: block; }
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); box-shadow: 4px 0 20px rgba(0,0,0,0.3); }
+  .main { margin-left: 0; }
+  .content { padding: 24px 20px 60px; }
+  .header-brand .badge { display: none; }
+  .search-box { max-width: 300px; }
+}
+@media (max-width: 500px) {
+  .progress-badge { display: none; }
+  .content h1 { font-size: 24px; }
+  .content h2 { font-size: 20px; }
+}
+
+/* ===== OVERLAY for mobile sidebar ===== */
+.overlay {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); z-index: 40;
+}
+.overlay.active { display: block; }
+
+/* ===== CHECKBOX TRACKER ===== */
+.content input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none;
+  width: 16px; height: 16px;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  vertical-align: middle;
+  margin-right: 4px;
+  position: relative;
+  transition: all 0.15s;
+}
+.content input[type="checkbox"]:checked {
+  background: var(--green);
+  border-color: var(--green);
+}
+.content input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: -2px; left: 2px;
+  font-size: 12px;
+  color: #fff;
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <div class="header-brand">
+    <span class="logo">🎯</span>
+    <span>Senior SWE Prep</span>
+    <span class="badge">Interview Guide</span>
+  </div>
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search topics, patterns, problems... (Ctrl+K)" autocomplete="off">
+    <div class="search-results" id="searchResults"></div>
+  </div>
+  <div class="header-actions">
+    <span class="progress-badge" id="progressBadge">0 / 0 solved</span>
+    <button class="header-btn" id="themeToggle" title="Toggle theme">🌙</button>
+  </div>
+</header>
+
+<!-- SIDEBAR -->
+<div class="overlay" id="overlay"></div>
+<nav class="sidebar" id="sidebar"></nav>
+
+<!-- MAIN -->
+<main class="main" id="mainArea">
+  <div class="content" id="content">
+    <div class="loading"><div class="spinner"></div> Loading notes...</div>
+  </div>
+</main>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+<script>
+// ===================== CONFIG =====================
+const FILES = [
+  { id: 'plan',   file: 'DSA_Revision_Plan.md', label: 'Study Plan & Problems', icon: '📋', section: 'plan' },
+  { id: 'n01',    file: 'Notes_01_Arrays_and_Hashing.md', label: 'Arrays & Hashing', icon: '🔢', section: 'notes' },
+  { id: 'n02',    file: 'Notes_02_Two_Pointers_and_Sliding_Window.md', label: 'Two Pointers & Sliding Window', icon: '👆', section: 'notes' },
+  { id: 'n03',    file: 'Notes_03_Binary_Search.md', label: 'Binary Search', icon: '🔍', section: 'notes' },
+  { id: 'n04',    file: 'Notes_04_Stacks_and_Monotonic_Stacks.md', label: 'Stacks & Monotonic Stacks', icon: '📚', section: 'notes' },
+  { id: 'n05',    file: 'Notes_05_Linked_Lists.md', label: 'Linked Lists', icon: '🔗', section: 'notes' },
+  { id: 'n06',    file: 'Notes_06_Trees_and_BSTs.md', label: 'Trees & BSTs', icon: '🌳', section: 'notes' },
+  { id: 'n07',    file: 'Notes_07_Tries.md', label: 'Tries', icon: '🔤', section: 'notes' },
+  { id: 'n08',    file: 'Notes_08_Heaps_and_Priority_Queues.md', label: 'Heaps & Priority Queues', icon: '⛰️', section: 'notes' },
+  { id: 'n09',    file: 'Notes_09_Graphs.md', label: 'Graphs', icon: '🕸️', section: 'notes' },
+  { id: 'n10',    file: 'Notes_10_Dynamic_Programming.md', label: 'Dynamic Programming', icon: '🧩', section: 'notes' },
+  { id: 'n11',    file: 'Notes_11_Greedy_Backtracking_Bits.md', label: 'Greedy, Backtracking & Bits', icon: '🎰', section: 'notes' },
+  { id: 'n12',    file: 'Notes_12_Intervals_Strings_Design.md', label: 'Intervals, Strings & Design', icon: '🏗️', section: 'notes' },
+];
+
+const STORAGE_KEY = 'senior-swe-prep';
+let allContent = {};
+let currentPage = 'plan';
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', async () => {
+  initTheme();
+  buildSidebar();
+  bindEvents();
+  await loadAllFiles();
+  const initHash = location.hash.slice(1) || 'plan';
+  showPage(isPageId(initHash) ? initHash : 'plan');
+});
+
+// ===================== THEME =====================
+function initTheme() {
+  const saved = localStorage.getItem(STORAGE_KEY + '-theme') || 'dark';
+  applyTheme(saved);
+}
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.getElementById('themeToggle').textContent = theme === 'dark' ? '☀️' : '🌙';
+  document.getElementById('hljs-dark').disabled = theme !== 'dark';
+  document.getElementById('hljs-light').disabled = theme !== 'light';
+  localStorage.setItem(STORAGE_KEY + '-theme', theme);
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+  // Re-highlight after theme change
+  if (allContent[currentPage]) renderPage(currentPage);
+}
+
+// ===================== SIDEBAR =====================
+function buildSidebar() {
+  const sb = document.getElementById('sidebar');
+  let html = '';
+
+  html += `<div class="nav-section"><div class="nav-section-title">Overview</div>`;
+  FILES.filter(f => f.section === 'plan').forEach(f => {
+    html += navItem(f);
+  });
+  html += `</div><div class="nav-divider"></div>`;
+
+  html += `<div class="nav-section"><div class="nav-section-title">Topic Notes</div>`;
+  FILES.filter(f => f.section === 'notes').forEach(f => {
+    html += navItem(f);
+  });
+  html += `</div>`;
+
+  sb.innerHTML = html;
+}
+function navItem(f) {
+  return `<a class="nav-item" data-page="${f.id}" href="#${f.id}">
+    <span class="nav-icon">${f.icon}</span>
+    <span class="nav-label">${f.label}</span>
+  </a>`;
+}
+
+// ===================== LOAD FILES =====================
+async function loadAllFiles() {
+  const results = await Promise.allSettled(
+    FILES.map(async f => {
+      const resp = await fetch(f.file);
+      if (!resp.ok) throw new Error(`${resp.status}`);
+      const text = await resp.text();
+      allContent[f.id] = text;
+    })
+  );
+  const failed = results.filter(r => r.status === 'rejected');
+  if (failed.length === FILES.length) {
+    document.getElementById('content').innerHTML = fallbackMessage();
+  }
+}
+
+function fallbackMessage() {
+  return `<div class="fallback-msg">
+    <h2>📂 Serve files locally</h2>
+    <p>For security, browsers can't load local .md files directly.<br>
+    Open a terminal in this folder and run:</p>
+    <code>python -m http.server 8080</code>
+    <p style="margin-top:12px">Then open <a href="http://localhost:8080" style="color:var(--accent)">http://localhost:8080</a></p>
+    <p style="margin-top:8px;font-size:13px;color:var(--text-muted)">
+      Or use VS Code Live Server extension (right-click → Open with Live Server)
+    </p>
+  </div>`;
+}
+
+// ===================== RENDER =====================
+// Set of valid page IDs for quick lookup
+const PAGE_IDS = new Set(FILES.map(f => f.id));
+
+function isPageId(hash) {
+  return PAGE_IDS.has(hash);
+}
+
+function showPage(id, anchorId) {
+  if (!isPageId(id)) id = 'plan';
+  currentPage = id;
+
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.page === id);
+  });
+
+  if (allContent[id]) {
+    renderPage(id);
+  } else {
+    document.getElementById('content').innerHTML = `<div class="loading"><div class="spinner"></div> Loading...</div>`;
+  }
+
+  // close mobile sidebar
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('active');
+
+  // Scroll to anchor or top
+  if (anchorId) {
+    requestAnimationFrame(() => scrollToAnchor(anchorId));
+  } else {
+    document.getElementById('mainArea').scrollTop = 0;
+  }
+
+  // Only set hash to the page id (don't clobber anchor hashes)
+  if (!anchorId) location.hash = id;
+}
+
+function scrollToAnchor(anchorId) {
+  const el = document.getElementById(anchorId);
+  if (el) {
+    const mainArea = document.getElementById('mainArea');
+    const offset = el.getBoundingClientRect().top - mainArea.getBoundingClientRect().top + mainArea.scrollTop - 20;
+    mainArea.scrollTo({ top: offset, behavior: 'smooth' });
+  }
+}
+
+function renderPage(id) {
+  const md = allContent[id];
+  if (!md) return;
+
+  // Configure marked (v12 removed highlight option — we do it post-render)
+  marked.setOptions({
+    breaks: false,
+    gfm: true
+  });
+
+  let html = marked.parse(md);
+
+  // Post-process: Add id attributes to all headings (marked v12 removed headerIds)
+  html = html.replace(/<h([1-6])([^>]*)>([\s\S]*?)<\/h\1>/gi, (match, level, attrs, content) => {
+    if (/\bid\s*=/.test(attrs)) return match; // already has an id
+    let plain = content.replace(/<[^>]*>/g, ''); // strip inner HTML tags
+    plain = decodeHtmlEntities(plain);            // decode &amp; → &, etc.
+    const slug = plain.toLowerCase()
+      .replace(/[^\w\s-]/g, '')   // remove non-word chars except spaces & hyphens
+      .replace(/\s/g, '-')        // each space → one hyphen (preserves double-hyphens)
+      .replace(/-+$/g, '');       // trim trailing hyphens
+    return '<h' + level + ' id="' + slug + '">' + content + '</h' + level + '>';
+  });
+
+  // Post-process: Syntax-highlight code blocks
+  html = html.replace(/<pre><code class="language-(\w+)">([\s\S]*?)<\/code><\/pre>/gi, (match, lang, code) => {
+    if (hljs.getLanguage(lang)) {
+      const highlighted = hljs.highlight(decodeHtmlEntities(code), { language: lang }).value;
+      return '<pre><code class="hljs language-' + lang + '">' + highlighted + '</code></pre>';
+    }
+    return match;
+  });
+  // Also highlight code blocks without a language
+  html = html.replace(/<pre><code>([\s\S]*?)<\/code><\/pre>/gi, (match, code) => {
+    const result = hljs.highlightAuto(decodeHtmlEntities(code));
+    return '<pre><code class="hljs">' + result.value + '</code></pre>';
+  });
+
+  // Post-process: add copy button to code blocks
+  html = html.replace(/<pre>/g, '<pre><button class="copy-btn" onclick="copyCode(this)">Copy</button>');
+
+  // Post-process: color difficulty badges in tables
+  html = html.replace(/<td>(\s*)(Easy)(\s*)<\/td>/gi, '<td><span class="diff-easy">Easy</span></td>');
+  html = html.replace(/<td>(\s*)(Medium)(\s*)<\/td>/gi, '<td><span class="diff-medium">Medium</span></td>');
+  html = html.replace(/<td>(\s*)(Hard)(\s*)<\/td>/gi, '<td><span class="diff-hard">Hard</span></td>');
+  html = html.replace(/<td>(\s*)(Medium-Hard)(\s*)<\/td>/gi, '<td><span class="diff-hard">Medium-Hard</span></td>');
+
+  // Post-process: add checkboxes to LC problem rows in the plan
+  if (id === 'plan') {
+    html = addCheckboxesToPlan(html);
+  }
+
+  document.getElementById('content').innerHTML = html;
+  updateProgress();
+}
+
+// ===================== PROBLEM TRACKER =====================
+function addCheckboxesToPlan(html) {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY + '-solved') || '{}');
+  // Find table rows that contain LC links
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(html, 'text/html');
+  const rows = doc.querySelectorAll('tbody tr');
+
+  rows.forEach(row => {
+    const link = row.querySelector('a[href*="leetcode.com"]');
+    if (link) {
+      const key = link.href.replace(/\/$/, '');
+      const firstTd = row.querySelector('td');
+      if (firstTd) {
+        const checked = saved[key] ? 'checked' : '';
+        firstTd.innerHTML = `<input type="checkbox" data-lc="${key}" ${checked} onchange="toggleSolved(this)"> ` + firstTd.innerHTML;
+      }
+    }
+  });
+
+  return doc.body.innerHTML;
+}
+
+function toggleSolved(el) {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY + '-solved') || '{}');
+  if (el.checked) {
+    saved[el.dataset.lc] = true;
+  } else {
+    delete saved[el.dataset.lc];
+  }
+  localStorage.setItem(STORAGE_KEY + '-solved', JSON.stringify(saved));
+  updateProgress();
+}
+
+function updateProgress() {
+  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY + '-solved') || '{}');
+  const total = document.querySelectorAll('input[data-lc]').length;
+  const done = Object.keys(saved).length;
+  const badge = document.getElementById('progressBadge');
+  if (total > 0) {
+    badge.textContent = `${done} / ${total} solved`;
+  } else {
+    badge.textContent = `${done} solved`;
+  }
+}
+
+// ===================== COPY CODE =====================
+function copyCode(btn) {
+  const code = btn.parentElement.querySelector('code');
+  navigator.clipboard.writeText(code.textContent).then(() => {
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1500);
+  });
+}
+function decodeHtmlEntities(str) {
+  const txt = document.createElement('textarea');
+  txt.innerHTML = str;
+  return txt.value;
+}
+// ===================== SEARCH =====================
+function performSearch(query) {
+  const results = document.getElementById('searchResults');
+  if (!query || query.length < 2) { results.classList.remove('active'); return; }
+
+  const q = query.toLowerCase();
+  const matches = [];
+
+  for (const f of FILES) {
+    const text = allContent[f.id];
+    if (!text) continue;
+
+    const lines = text.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (line.toLowerCase().includes(q)) {
+        // Get surrounding context
+        const idx = line.toLowerCase().indexOf(q);
+        const start = Math.max(0, idx - 30);
+        const end = Math.min(line.length, idx + query.length + 50);
+        let snippet = (start > 0 ? '…' : '') + line.substring(start, end) + (end < line.length ? '…' : '');
+        // Highlight match
+        snippet = snippet.replace(new RegExp(`(${escapeRegex(query)})`, 'gi'), '<mark>$1</mark>');
+
+        matches.push({ file: f, snippet, lineNum: i });
+        if (matches.length >= 20) break;
+      }
+    }
+    if (matches.length >= 20) break;
+  }
+
+  if (matches.length === 0) {
+    results.innerHTML = '<div class="search-result-item" style="color:var(--text-muted)">No results found</div>';
+  } else {
+    results.innerHTML = matches.map(m =>
+      `<div class="search-result-item" data-page="${m.file.id}">
+        <div class="sr-topic">${m.file.icon} ${m.file.label}</div>
+        <div class="sr-text">${m.snippet}</div>
+      </div>`
+    ).join('');
+  }
+  results.classList.add('active');
+}
+function escapeRegex(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+// ===================== EVENTS =====================
+function bindEvents() {
+  // Sidebar nav
+  document.getElementById('sidebar').addEventListener('click', e => {
+    const item = e.target.closest('.nav-item');
+    if (item) { e.preventDefault(); showPage(item.dataset.page); }
+  });
+
+  // Theme toggle
+  document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+
+  // Mobile menu
+  document.getElementById('menuToggle').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('active');
+  });
+  document.getElementById('overlay').addEventListener('click', () => {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('overlay').classList.remove('active');
+  });
+
+  // Search
+  const searchInput = document.getElementById('searchInput');
+  let debounce;
+  searchInput.addEventListener('input', (e) => {
+    clearTimeout(debounce);
+    debounce = setTimeout(() => performSearch(e.target.value), 200);
+  });
+  searchInput.addEventListener('focus', () => {
+    if (searchInput.value.length >= 2) performSearch(searchInput.value);
+  });
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-box')) {
+      document.getElementById('searchResults').classList.remove('active');
+    }
+  });
+  document.getElementById('searchResults').addEventListener('click', e => {
+    const item = e.target.closest('.search-result-item');
+    if (item && item.dataset.page) {
+      showPage(item.dataset.page);
+      searchInput.value = '';
+      document.getElementById('searchResults').classList.remove('active');
+    }
+  });
+
+  // Ctrl+K shortcut
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+      e.preventDefault();
+      searchInput.focus();
+    }
+    if (e.key === 'Escape') {
+      searchInput.blur();
+      document.getElementById('searchResults').classList.remove('active');
+    }
+  });
+
+  // Back to top
+  const mainArea = document.getElementById('mainArea');
+  const backBtn = document.getElementById('backToTop');
+  mainArea.addEventListener('scroll', () => {
+    backBtn.classList.toggle('show', mainArea.scrollTop > 400);
+  });
+  backBtn.addEventListener('click', () => { mainArea.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // Hash change — only respond to page-level hashes
+  window.addEventListener('hashchange', () => {
+    const hash = location.hash.slice(1);
+    if (hash && isPageId(hash) && hash !== currentPage) {
+      showPage(hash);
+    }
+  });
+
+  // Intercept clicks on in-page anchor links (TOC links)
+  document.getElementById('mainArea').addEventListener('click', e => {
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
+
+    const href = anchor.getAttribute('href');
+    if (!href || href.length < 2) return;
+
+    const targetId = href.slice(1);
+
+    // If it's a page-level link, navigate to that page
+    if (isPageId(targetId)) {
+      e.preventDefault();
+      showPage(targetId);
+      return;
+    }
+
+    // Otherwise it's an in-page anchor — scroll within main area
+    e.preventDefault();
+    scrollToAnchor(targetId);
+  });
+}
+</script>
+</body>
+</html>
