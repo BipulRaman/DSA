@@ -503,7 +503,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 // ===================== THEME =====================
 function initTheme() {
-  const saved = localStorage.getItem(STORAGE_KEY + '-theme') || 'dark';
+  const saved = localStorage.getItem(STORAGE_KEY + '-theme') || 'light';
   applyTheme(saved);
 }
 function applyTheme(theme) {
